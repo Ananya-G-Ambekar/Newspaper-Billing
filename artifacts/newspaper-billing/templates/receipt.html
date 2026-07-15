@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ paper_title }} - ರಶೀದಿ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/css/print.css" />
+</head>
+<body>
+  <div class="toolbar no-print">
+    <button onclick="window.print()">🖨️ ಮುದ್ರಿಸಿ / Print</button>
+    <button onclick="window.close()">ಮುಚ್ಚಿ / Close</button>
+  </div>
+
+  <div class="sheet {{ 'single-sheet' if single else '' }}">
+    {% for bill in bills %}
+      <div class="receipt {{ 'receipt--empty' if bill is none else '' }}">
+        {% if bill %}
+        <div class="receipt-header">
+          <div class="receipt-title">{{ paper_title }}</div>
+          <div class="receipt-subtitle">ದಿನಪತ್ರಿಕೆ ಚಂದಾ ರಶೀದಿ</div>
+        </div>
+        <div class="receipt-meta">
+          <span>ರಶೀದಿ ಸಂ: <strong>{{ bill.receipt_no }}</strong></span>
+          <span>ದಿನಾಂಕ: <strong>{{ bill.bill_date }}</strong></span>
+        </div>
+        <div class="receipt-row">
+          <span class="label">ಗ್ರಾಹಕರ ಹೆಸರು</span>
+          <span class="value">{{ bill.customer_name }}</span>
+        </div>
+        <div class="receipt-row">
+          <span class="label">ಗ್ರಾಮ</span>
+          <span class="value">{{ bill.village or '-' }}</span>
+        </div>
+        <div class="receipt-row">
+          <span class="label">ತಿಂಗಳು</span>
+          <span class="value">{{ bill.month }}</span>
+        </div>
+        <div class="receipt-divider"></div>
+        <table class="amount-table">
+          <tr>
+            <td>ಹಳೆ ಬಾಕಿ (Old Balance)</td>
+            <td class="amt">{{ "%.2f"|format(bill.old_balance) }}</td>
+          </tr>
+          <tr>
+            <td>ಈ ತಿಂಗಳ ಚಂದಾ (Current Month)</td>
+            <td class="amt">{{ "%.2f"|format(bill.newspaper_amount) }}</td>
+          </tr>
+          <tr class="total-row">
+            <td>ಒಟ್ಟು (Total)</td>
+            <td class="amt">{{ "%.2f"|format(bill.total) }}</td>
+          </tr>
+          <tr>
+            <td>ಪಾವತಿ (Amount Paid)</td>
+            <td class="amt">{{ "%.2f"|format(bill.amount_paid) }}</td>
+          </tr>
+          <tr class="balance-row">
+            <td>ಬಾಕಿ (Balance)</td>
+            <td class="amt">{{ "%.2f"|format(bill.balance) }}</td>
+          </tr>
+        </table>
+        {% if bill.notes %}
+        <div class="receipt-notes">{{ bill.notes }}</div>
+        {% endif %}
+        <div class="receipt-footer">
+          <div class="agent-name">{{ agent_name }}</div>
+          <div class="agent-role">{{ agent_role }}</div>
+          <div class="agent-contact">{{ agent_contact }}</div>
+        </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</body>
+</html>

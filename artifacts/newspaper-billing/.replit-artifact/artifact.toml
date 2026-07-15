@@ -1,0 +1,22 @@
+kind = "web"
+previewPath = "/"
+title = "ವಿಜಯವಾಣಿ ದಿನಪತ್ರಿಕೆ ಬಿಲ್ಲಿಂಗ್"
+version = "1.0.0"
+id = "artifacts/newspaper-billing"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24322
+
+[services.development]
+run = "/home/runner/workspace/.pythonlibs/bin/python app.py"
+
+[services.production]
+build = [ "/home/runner/workspace/.pythonlibs/bin/pip", "install", "-r", "requirements.txt" ]
+run = [ "/home/runner/workspace/.pythonlibs/bin/python", "app.py" ]
+
+[services.env]
+PORT = "24322"
+BASE_PATH = "/"

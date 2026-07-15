@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="app">
+  <header class="app-header">
+    <div class="app-header__title">
+      <h1>{{ paper_title }}</h1>
+      <p>ಸಂಗ್ರಹ ಪಟ್ಟಿ &middot; Collection List</p>
+    </div>
+    <div class="app-header__agent">
+      <div>{{ agent_name }}</div>
+      <div>{{ agent_role }}</div>
+      <div>{{ agent_contact }}</div>
+    </div>
+  </header>
+
+  <section class="panel" id="collection-panel">
+    <div class="panel-header">
+      <h2>ತಿಂಗಳ ಸಂಗ್ರಹ ಪಟ್ಟಿ / Monthly Collection List</h2>
+      <div class="panel-actions">
+        <button class="btn btn--ghost" id="print-btn" type="button">🖨️ Print</button>
+        <button class="btn btn--ghost" id="csv-btn" type="button">CSV</button>
+        <button class="btn btn--ghost" id="xlsx-btn" type="button">Excel</button>
+        <button class="btn btn--ghost" id="pdf-btn" type="button">PDF</button>
+      </div>
+    </div>
+
+    <div class="search-bar collection-filters">
+      <input type="text" id="collection-search" placeholder="ಹೆಸರು ಅಥವಾ ಫೋನ್ ಸಂಖ್ಯೆ ಹುಡುಕಿ / Search name or phone..." />
+      <input type="month" id="collection-month" value="{{ current_month }}" />
+      <button class="btn btn--ghost" id="collection-month-clear" type="button">All Months</button>
+      <select id="collection-sort">
+        <option value="serial">Sort: Serial No.</option>
+        <option value="name">Sort: Customer Name</option>
+      </select>
+      <span class="collection-status" id="collection-status"></span>
+    </div>
+
+    <div class="table-wrap">
+      <table id="collection-table">
+        <thead>
+          <tr>
+            <th>Sl. No.</th>
+            <th>Customer Name</th>
+            <th>Phone Number</th>
+            <th>Month</th>
+            <th>Total Balance</th>
+            <th>Amount Paid</th>
+            <th>Features</th>
+          </tr>
+        </thead>
+        <tbody id="collection-tbody">
+          <tr><td colspan="7" class="empty-row">Loading...</td></tr>
+        </tbody>
+        <tfoot>
+          <tr class="collection-totals-row">
+            <td colspan="2" id="collection-total-customers">Total Customers: 0</td>
+            <td colspan="2"></td>
+            <td id="collection-total-balance">₹0.00</td>
+            <td id="collection-total-paid">₹0.00</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <div class="agent-name">{{ agent_name }}</div>
+    <div class="agent-role">{{ agent_role }}</div>
+    <div class="agent-contact">{{ agent_contact }}</div>
+  </footer>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="/static/js/collection.js"></script>
+{% endblock %}

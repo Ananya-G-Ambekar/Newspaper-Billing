@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="app">
+  <header class="app-header">
+    <div class="app-header__title">
+      <h1>{{ paper_title }}</h1>
+      <p>ಚಂದಾ ಬಿಲ್ಲಿಂಗ್ ವ್ಯವಸ್ಥೆ &middot; Subscription Billing</p>
+    </div>
+    <div class="app-header__agent">
+      <div>{{ agent_name }}</div>
+      <div>{{ agent_role }}</div>
+      <div>{{ agent_contact }}</div>
+    </div>
+  </header>
+
+  <section class="dashboard" id="dashboard">
+    <div class="stat-card">
+      <span class="stat-label">ಇಂದಿನ ಸಂಗ್ರಹ</span>
+      <span class="stat-value" id="stat-today">₹0</span>
+      <span class="stat-hint">Today's Collection</span>
+    </div>
+    <div class="stat-card stat-card--warn">
+      <span class="stat-label">ಬಾಕಿ ಹಣ</span>
+      <span class="stat-value" id="stat-pending">₹0</span>
+      <span class="stat-hint">Pending Balance</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">ಒಟ್ಟು ಗ್ರಾಹಕರು</span>
+      <span class="stat-value" id="stat-customers">0</span>
+      <span class="stat-hint">Total Customers</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">ಒಟ್ಟು ಬಿಲ್‌ಗಳು</span>
+      <span class="stat-value" id="stat-bills">0</span>
+      <span class="stat-hint">Total Bills</span>
+    </div>
+    <div class="stat-card stat-card--accent">
+      <span class="stat-label">ಈ ತಿಂಗಳ ಸಂಗ್ರಹ</span>
+      <span class="stat-value" id="stat-month">₹0</span>
+      <span class="stat-hint">Monthly Collection</span>
+    </div>
+  </section>
+
+  <section class="panel" id="entry-panel">
+    <div class="panel-header">
+      <h2 id="form-title">ಹೊಸ ಬಿಲ್ / New Bill</h2>
+      <div class="panel-actions">
+        <button class="btn btn--ghost" id="backup-btn" type="button">Backup DB</button>
+        <label class="btn btn--ghost" for="restore-input">Restore DB</label>
+        <input type="file" id="restore-input" accept=".db" hidden />
+      </div>
+    </div>
+
+    <form id="bill-form" autocomplete="off">
+      <input type="hidden" id="bill-id" />
+      <input type="hidden" id="customer-id" />
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="bill-date">ದಿನಾಂಕ / Date</label>
+          <input type="date" id="bill-date" required value="{{ today }}" />
+        </div>
+
+        <div class="field field--search">
+          <label for="customer-name">ಗ್ರಾಹಕರ ಹೆಸರು / Customer Name</label>
+          <input type="text" id="customer-name" required placeholder="ಹೆಸರು ನಮೂದಿಸಿ..." />
+          <div class="suggestions" id="customer-suggestions"></div>
+        </div>
+
+        <div class="field">
+          <label for="phone">ಫೋನ್ ಸಂಖ್ಯೆ / Phone Number</label>
+          <input type="text" id="phone" inputmode="numeric" placeholder="10 ಸಂಖ್ಯೆಗಳು" />
+        </div>
+
+        <div class="field">
+          <label for="village">ಗ್ರಾಮ / Village</label>
+          <input type="text" id="village" placeholder="ಗ್ರಾಮದ ಹೆಸರು" />
+        </div>
+
+        <div class="field">
+          <label for="month">ತಿಂಗಳು / Month</label>
+          <input type="month" id="month" required />
+        </div>
+
+        <div class="field">
+          <label for="newspaper-amount">ಪತ್ರಿಕೆ ಬಿಲ್ / Newspaper Amount</label>
+          <input type="number" id="newspaper-amount" min="0" step="0.01" value="0" required />
+        </div>
+
+        <div class="field">
+          <label for="old-balance">ಹಳೆ ಬಾಕಿ / Old Balance</label>
+          <input type="number" id="old-balance" min="0" step="0.01" value="0" />
+        </div>
+
+        <div class="field">
+          <label for="amount-paid">ಪಾವತಿ / Amount Paid</label>
+          <input type="number" id="amount-paid" min="0" step="0.01" value="0" />
+        </div>
+
+        <div class="field field--wide">
+          <label for="notes">ಟಿಪ್ಪಣಿ / Notes</label>
+          <input type="text" id="notes" placeholder="ಐಚ್ಛಿಕ" />
+        </div>
+      </div>
+
+      <div class="calc-row">
+        <div class="calc-item">
+          <span>ಒಟ್ಟು / Total</span>
+          <strong id="calc-total">₹0.00</strong>
+        </div>
+        <div class="calc-item calc-item--balance">
+          <span>ಬಾಕಿ / Balance</span>
+          <strong id="calc-balance">₹0.00</strong>
+        </div>
+      </div>
+
+      <div class="history-box" id="history-box" hidden>
+        <h3>ಗ್ರಾಹಕರ ಇತಿಹಾಸ / Customer History</h3>
+        <div id="history-content"></div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn--primary" id="save-btn">ಉಳಿಸಿ / Save</button>
+        <button type="button" class="btn" id="reset-btn">ಹೊಸ ಬಿಲ್ / New Bill</button>
+        <button type="button" class="btn btn--danger" id="delete-btn" hidden>ಅಳಿಸಿ / Delete</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel" id="list-panel">
+    <div class="panel-header">
+      <h2>ಬಿಲ್‌ಗಳ ಪಟ್ಟಿ / Bills</h2>
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="ಹೆಸರು, ಫೋನ್, ಗ್ರಾಮ ಅಥವಾ ರಶೀದಿ ಸಂಖ್ಯೆ ಹುಡುಕಿ..." />
+        <input type="month" id="search-month" />
+        <button class="btn" id="search-btn">ಹುಡುಕಿ / Search</button>
+      </div>
+    </div>
+
+    <div class="bulk-actions">
+      <button class="btn btn--ghost" id="select-all-btn" type="button">All Select</button>
+      <button class="btn btn--ghost" id="print6-btn" type="button">Print 6 Receipts</button>
+      <button class="btn btn--ghost" id="pdf6-btn" type="button">Download PDF (6-up)</button>
+      <span class="bulk-count" id="bulk-count">0 selected</span>
+    </div>
+
+    <div class="table-wrap">
+      <table id="bills-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>ರಶೀದಿ ಸಂ</th>
+            <th>ದಿನಾಂಕ</th>
+            <th>ಹೆಸರು</th>
+            <th>ಗ್ರಾಮ</th>
+            <th>ತಿಂಗಳು</th>
+            <th>ಒಟ್ಟು</th>
+            <th>ಪಾವತಿ</th>
+            <th>ಬಾಕಿ</th>
+            <th>ಕ್ರಮ</th>
+          </tr>
+        </thead>
+        <tbody id="bills-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <div class="agent-name">{{ agent_name }}</div>
+    <div class="agent-role">{{ agent_role }}</div>
+    <div class="agent-contact">{{ agent_contact }}</div>
+  </footer>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="/static/js/app.js"></script>
+{% endblock %}

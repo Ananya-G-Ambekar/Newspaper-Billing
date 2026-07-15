@@ -1,0 +1,181 @@
+Create a complete Newspaper Subscription Billing System using Python Flask + SQLite + HTML + CSS + JavaScript.
+
+Use the attached newspaper receipt as the design reference and recreate it almost exactly.
+
+Header
+
+Display:
+
+ವಿಜಯವಾಣಿ ದಿನಪತ್ರಿಕೆ
+
+in large bold Kannada text.
+
+Footer
+
+Display:
+
+JS Arun
+
+ವಿಜಯವಾಣಿ ಏಜೆಂಟ್
+
+ಜಾನಕಲ್ - 9945534506
+
+inside the footer just like the sample.
+
+Purpose
+
+The software is only for newspaper billing.
+
+Bill Entry Form
+
+Fields:
+
+Date (Date Picker)
+Customer Name
+Phone Number
+Village
+Month
+Newspaper Amount
+Old Balance
+Amount Paid
+Notes
+Automatic Calculation
+
+New Bill = Newspaper Amount
+
+Total = Old Balance + Newspaper Amount
+
+Balance = Total − Amount Paid
+
+Calculate automatically.
+
+Customer Management
+
+Store everything in SQLite.
+
+When entering an existing customer,
+
+Automatically display:
+
+Previous Balance
+Previous Receipts
+Bill History
+
+Automatically fill Old Balance.
+
+Search
+
+Search by:
+
+Customer Name
+
+Phone Number
+
+Village
+
+Receipt Number
+
+Month
+
+Receipt Number
+
+Generate automatically:
+
+VV000001
+
+VV000002
+
+VV000003
+
+Never repeat.
+
+Receipt Layout
+
+Match the attached receipt.
+
+Header:
+
+ವಿಜಯವಾಣಿ ದಿನಪತ್ರಿಕೆ
+
+Below:
+
+Date
+
+Customer Name
+
+Month
+
+Then a clean amount section.
+
+At bottom show:
+
+Old Balance
+Current Month Amount
+Total
+Amount Paid
+Balance
+
+Footer:
+
+JS Arun
+
+ವಿಜಯವಾಣಿ ಏಜೆಂಟ್
+
+ಜಾನಕಲ್ - 9945534506
+
+Keep the receipt compact and similar to the sample.
+
+Printing
+
+This is the highest priority.
+
+Print should place 6 receipts on one A4 sheet.
+
+Layout:
+
+2 columns
+3 rows
+Equal spacing
+Small margins
+Proper borders
+Cut-friendly
+No wasted paper
+
+Use a dedicated print.css with @media print.
+
+Features
+New Bill
+Save
+Update
+Delete
+Search
+Customer History
+Print Single
+Print 6 Receipts
+Download PDF
+Backup Database
+Restore Database
+Dashboard
+
+Display:
+
+Today's Collection
+Pending Balance
+Total Customers
+Total Bills
+Monthly Collection
+Deployment
+
+The application must run directly on Replit with one click.
+
+Include:
+
+app.py
+requirements.txt
+SQLite database
+templates/
+static/css
+static/js
+README.md
+
+Important: Recreate the attached newspaper receipt as closely as possible while adding the required fields (Customer Name, Old Balance, Amount Paid, Balance, etc.). The print layout must be optimized so that exactly 6 receipts fit on one A4 page for minimal paper wastage.

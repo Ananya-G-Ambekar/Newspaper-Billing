@@ -1,0 +1,192 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans Kannada", "Noto Sans", sans-serif;
+  background: #e9e9e9;
+  color: #111;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  padding: 12px;
+  background: #222;
+  z-index: 50;
+}
+
+.toolbar button {
+  border: none;
+  background: #a3321e;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sheet {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 16px auto;
+  background: #fff;
+  padding: 8mm;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 4mm;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
+}
+
+.sheet.single-sheet {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  width: 100mm;
+  min-height: 65mm;
+  padding: 6mm;
+}
+
+.receipt {
+  border: 1.5px solid #111;
+  border-radius: 4mm;
+  padding: 3.5mm 4mm;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.receipt::before {
+  content: "";
+  position: absolute;
+  inset: 1.2mm;
+  border: 0.4mm dashed #ccb98a;
+  border-radius: 3mm;
+  pointer-events: none;
+}
+
+.receipt--empty {
+  border-style: dashed;
+  border-color: #ccc;
+}
+
+.receipt-header {
+  text-align: center;
+  border-bottom: 0.4mm solid #111;
+  padding-bottom: 1.5mm;
+  margin-bottom: 1.5mm;
+}
+
+.receipt-title {
+  font-size: 4.2mm;
+  font-weight: 800;
+  color: #a3321e;
+  letter-spacing: 0.2mm;
+}
+
+.receipt-subtitle {
+  font-size: 2.2mm;
+  color: #555;
+  margin-top: 0.5mm;
+}
+
+.receipt-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 2.4mm;
+  margin-bottom: 1.2mm;
+  color: #222;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 2.5mm;
+  margin-bottom: 0.8mm;
+}
+
+.receipt-row .label {
+  color: #555;
+}
+
+.receipt-row .value {
+  font-weight: 700;
+}
+
+.receipt-divider {
+  border-top: 0.3mm dashed #999;
+  margin: 1.2mm 0;
+}
+
+.amount-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 2.5mm;
+  flex: 1;
+}
+
+.amount-table td {
+  padding: 0.7mm 0;
+}
+
+.amount-table .amt {
+  text-align: right;
+}
+
+.amount-table .total-row td,
+.amount-table .balance-row td {
+  font-weight: 800;
+  border-top: 0.3mm solid #111;
+}
+
+.amount-table .balance-row td {
+  color: #a3321e;
+}
+
+.receipt-notes {
+  font-size: 2.1mm;
+  color: #666;
+  margin-top: 1mm;
+  font-style: italic;
+}
+
+.receipt-footer {
+  text-align: center;
+  border-top: 0.4mm solid #111;
+  margin-top: auto;
+  padding-top: 1.2mm;
+  font-size: 2.1mm;
+  line-height: 1.4;
+}
+
+.receipt-footer .agent-name {
+  font-weight: 800;
+  font-size: 2.4mm;
+  color: #a3321e;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+  .no-print,
+  .toolbar {
+    display: none !important;
+  }
+  .sheet {
+    margin: 0;
+    box-shadow: none;
+    width: 100%;
+    min-height: 100vh;
+  }
+  @page {
+    size: A4;
+    margin: 8mm;
+  }
+}
